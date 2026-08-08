@@ -44,6 +44,16 @@ manual checks prefer `npx serve dist -l <port>` instead, which stays in the fore
 what `playwright.config.ts` uses for e2e tests, and what avoided a
 "Process from config.webServer exited early" failure during setup).
 
+## Deployment
+
+Manual deploy only — `vercel --prod --yes`. No GitHub↔Vercel auto-deploy-on-push (same as
+the sibling maniya-sticker project). `vercel git connect` was attempted and failed
+repeatedly with "You need to add a Login Connection to your GitHub account first" even
+after both the personal GitHub login connection and the Vercel GitHub App's org-level
+access to MaNiYa-code were confirmed correctly configured — likely a transient Vercel-side
+issue. Not worth chasing further; push to `origin main`, then run `vercel --prod --yes`
+to reflect changes in production (`https://kanagawa-pet-bousai.vercel.app`).
+
 When starting the dev server, use background mode:
 
 ```
