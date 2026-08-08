@@ -1,8 +1,6 @@
 # kanagawa-pet-bousai
 
-神奈川県29市町村における「ペット防災（同行避難・同伴避難）」政策の一次情報調査アプリ。
-
-まだアイデア段階。`/office-hours` で要件を固めてから実装に入ること。
+神奈川県33市町村における「ペット防災（同行避難・同伴避難）」政策の一次情報調査アプリ。Astro + React island構成。DESIGN.mdに視覚言語の方針あり。
 
 ## gstack
 
@@ -34,3 +32,35 @@ Key routing rules:
 - Save progress → invoke /context-save
 - Resume context → invoke /context-restore
 - Author a backlog-ready spec/issue → invoke /spec
+
+## Development
+
+OGP images (`public/og/*.png`) are gitignored and generated from `src/data/municipalities.ts`.
+Run `npm run og` once after cloning (or before `npm run dev`) so share-link previews render locally.
+`npm run build` runs it automatically and fails the build if any image fails to generate.
+
+`npm run preview` (astro's own preview) daemonizes itself in this Astro version — for one-off
+manual checks prefer `npx serve dist -l <port>` instead, which stays in the foreground (this is
+what `playwright.config.ts` uses for e2e tests, and what avoided a
+"Process from config.webServer exited early" failure during setup).
+
+When starting the dev server, use background mode:
+
+```
+astro dev --background
+```
+
+Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+
+## Documentation
+
+Full documentation: https://docs.astro.build
+
+Consult these guides before working on related tasks:
+
+- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
+- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
+- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
+- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
+- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
+- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)

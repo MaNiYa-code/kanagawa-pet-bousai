@@ -1,0 +1,16 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+---
+
+<Layout title="ページが見つかりません — いっしょにかえるパス" description="お探しのページは見つかりませんでした。">
+  <PageHeader />
+  <div class="not-found">
+    <div class="big">ページが見つかりません</div>
+    <div class="small">
+      該当する市町村が見つかりません。対象は神奈川県内33市町村です。
+      URLをご確認いただくか、トップページから市町村を選び直してください。
+    </div>
+    <a href="/">トップページに戻る</a>
+  </div>
+</Layout>

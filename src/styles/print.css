@@ -1,0 +1,41 @@
+/*
+ * Print stylesheet. Must-print content (per /plan-eng-review Outside Voice #8
+ * and /plan-design-review Pass 7): source URL, confirmation status, disclaimer.
+ * Black & white, information only — no color, no background, no decorative chrome.
+ */
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .screen {
+    background: #fff !important;
+    max-width: 100% !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  a {
+    color: #000 !important;
+    text-decoration: underline !important;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 10px;
+    color: #444;
+  }
+
+  .status-dot,
+  .freshness-dot {
+    background: #000 !important;
+  }
+
+  .source-line,
+  .disclaimer {
+    color: #000 !important;
+  }
+}

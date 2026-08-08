@@ -1,0 +1,308 @@
+---
+import "../styles/global.css";
+import "../styles/print.css";
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+}
+
+const { title, description, ogImage } = Astro.props;
+const ogImagePath = ogImage ?? "/og/default.png";
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://example.com");
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(ogImagePath, canonicalUrl)} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div class="screen">
+      <div class="inner">
+        <slot />
+      </div>
+    </div>
+  </body>
+</html>
+
+<style is:global>
+  header.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 44px;
+  }
+  header.top .left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  header.top .wordmark {
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+  }
+  header.top .gold-dot {
+    width: 5px;
+    height: 5px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+  header.top .switch-link {
+    font-size: 11px;
+    color: var(--sub);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 1px;
+  }
+
+  .intro-text {
+    font-size: 13px;
+    color: var(--sub);
+    line-height: 1.9;
+    margin-bottom: 32px;
+  }
+
+  .muni-select {
+    width: 100%;
+    padding: 16px 0;
+    font-size: 17px;
+    font-weight: 500;
+    font-family: "Noto Sans JP", sans-serif;
+    border: none;
+    border-bottom: 1.5px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23211f1c' d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 4px center;
+  }
+  .helptext {
+    font-size: 11px;
+    color: var(--sub);
+    margin-top: 14px;
+  }
+
+  .city-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  .city-name {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+  }
+  .city-en {
+    font-size: 11px;
+    color: var(--sub);
+    letter-spacing: 0.08em;
+  }
+
+  .status-line {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 20px 0 36px;
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  .status-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .status-dot.type {
+    background: var(--ink);
+  }
+  .status-dot.green {
+    background: var(--green);
+  }
+  .status-dot.amber {
+    background: var(--amber);
+  }
+  .status-dot.gray {
+    background: var(--gray);
+  }
+  .status-item .k {
+    color: var(--sub);
+  }
+  .status-item .v {
+    font-weight: 700;
+  }
+
+  table.info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 8px;
+  }
+  table.info-table tr {
+    border-top: 1px solid var(--line);
+  }
+  table.info-table tr:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  table.info-table td {
+    padding: 14px 0;
+    font-size: 13.5px;
+    vertical-align: top;
+  }
+  table.info-table td:first-child {
+    width: 92px;
+    color: var(--sub);
+    font-size: 11.5px;
+    padding-top: 15px;
+  }
+  table.info-table td:last-child {
+    text-align: left;
+    line-height: 1.7;
+  }
+
+  .source-line {
+    font-size: 11px;
+    color: var(--sub);
+    line-height: 2;
+    margin: 24px 0 32px;
+  }
+  .source-line a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .source-line .status-word {
+    color: var(--green);
+    font-weight: 700;
+  }
+  .source-line .status-word.needs-research {
+    color: var(--gray);
+  }
+
+  .action-row {
+    display: flex;
+    gap: 10px;
+    margin: 8px 0 40px;
+    font-size: 12.5px;
+  }
+  .action-link {
+    flex: 1;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--ink);
+    padding: 13px;
+    text-align: center;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  h2.section {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--sub);
+    margin: 0 0 4px;
+    text-transform: uppercase;
+  }
+  .section-title {
+    font-size: 17px;
+    font-weight: 900;
+    margin: 4px 0 20px;
+  }
+
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 15px 0;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .checklist-item:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .checklist-item .box {
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid var(--ink);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .checklist-item .txt strong {
+    display: block;
+    margin-bottom: 3px;
+    font-weight: 700;
+  }
+  .checklist-item .txt span {
+    font-size: 11.5px;
+    color: var(--sub);
+    line-height: 1.6;
+  }
+
+  .disclaimer {
+    font-size: 10.5px;
+    color: var(--sub);
+    line-height: 1.8;
+    margin-top: 32px;
+  }
+
+  .research-block {
+    padding: 40px 0;
+    text-align: left;
+  }
+  .research-block .big {
+    font-size: 17px;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+  .research-block .small {
+    font-size: 12px;
+    color: var(--sub);
+  }
+
+  .not-found {
+    padding: 80px 0;
+  }
+  .not-found .big {
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 12px;
+  }
+  .not-found .small {
+    font-size: 13px;
+    color: var(--sub);
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+  .not-found a {
+    font-size: 13px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 2px;
+  }
+</style>

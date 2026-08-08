@@ -1,0 +1,132 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import FreshnessBadge from "../components/FreshnessBadge";
+import ShareButton from "../components/ShareButton";
+import PDFPrintButton from "../components/PDFPrintButton";
+import { municipalities, type Municipality } from "../data/municipalities";
+import { generateChecklist } from "../lib/generateChecklist";
+
+export function getStaticPaths() {
+  return municipalities.map((m) => ({
+    params: { slug: m.slug },
+    props: { municipality: m },
+  }));
+}
+
+interface Props {
+  municipality: Municipality;
+}
+
+const { municipality } = Astro.props;
+const isConfirmed = municipality.confirmationStatus === "confirmed";
+const isNoPolicy = municipality.confirmationStatus === "no_policy";
+const checklist = generateChecklist(municipality);
+
+const evacuationTypeLabel: Record<Municipality["evacuationType"], string> = {
+  same_room: "同室可（屋内）",
+  car_only: "自家用車避難のみ",
+  separate_space: "同施設内別室",
+  unknown: "不明",
+};
+
+const confirmationStatusLabel: Record<Municipality["confirmationStatus"], string> = {
+  confirmed: "確定",
+  needs_research: "要調査",
+  no_policy: "制度なし",
+};
+
+const pageUrl = new URL(`/${municipality.slug}`, Astro.site ?? "https://example.com").toString();
+const pageTitle = `${municipality.name}のペット同伴避難情報 — いっしょにかえるパス`;
+const pageDescription = isConfirmed
+  ? `${municipality.name}: ${evacuationTypeLabel[municipality.evacuationType]}。自治体公式情報をもとに検証済み。`
+  : isNoPolicy
+    ? `${municipality.name}には同伴避難に関する公式な制度はありません（確認済み）。`
+    : `${municipality.name}のペット同伴避難情報は現在未確認です。`;
+---
+
+<Layout title={pageTitle} description={pageDescription} ogImage={`/og/${municipality.slug}.png`}>
+  <PageHeader showSwitchLink />
+
+  <div class="city-row">
+    <div class="city-name">{municipality.name}</div>
+    <div class="city-en">{municipality.nameEn}</div>
+  </div>
+
+  {isConfirmed ? (
+    <div class="status-line">
+      <span class="status-item">
+        <span class="status-dot type"></span>
+        <span class="k">同伴避難</span>
+        <span class="v">{evacuationTypeLabel[municipality.evacuationType]}</span>
+      </span>
+      <FreshnessBadge client:load lastConfirmed={municipality.lastConfirmed} />
+    </div>
+  ) : (
+    <div class="status-line">
+      <span class="status-item">
+        <span class="status-dot gray"></span>
+        <span class="v">{confirmationStatusLabel[municipality.confirmationStatus]}</span>
+      </span>
+    </div>
+  )}
+
+  {isConfirmed && (
+    <table class="info-table">
+      {municipality.facility && (
+        <tr>
+          <td>指定施設</td>
+          <td>{municipality.facility}</td>
+        </tr>
+      )}
+      {municipality.acceptanceConditions && (
+        <tr>
+          <td>受入条件</td>
+          <td>{municipality.acceptanceConditions}</td>
+        </tr>
+      )}
+    </table>
+  )}
+
+  <div class="source-line">
+    出典 — <a href={municipality.sourceUrl} target="_blank" rel="noopener noreferrer">{municipality.sourceUrl.replace(/^https?:\/\//, "")}</a><br />
+    確認状況 — <span class={`status-word ${isConfirmed ? "" : "needs-research"}`}>{confirmationStatusLabel[municipality.confirmationStatus]}</span>
+    {municipality.lastConfirmed && `（${municipality.lastConfirmed}）`}
+  </div>
+
+  <div class="action-row no-print">
+    <ShareButton client:load title={pageTitle} url={pageUrl} />
+    <PDFPrintButton client:load />
+  </div>
+
+  <h2 class="section">CHECKLIST</h2>
+  <div class="section-title">
+    {isConfirmed ? `${municipality.name}版・持ち出しチェックリスト` : "共通で備えておくべきこと"}
+  </div>
+
+  {isNoPolicy ? (
+    <div class="research-block">
+      <div class="big">この地域には同伴避難の制度はありません</div>
+      <div class="small">自治体に確認済みです。車中避難など、ご自身での備えをご検討ください</div>
+    </div>
+  ) : !isConfirmed && (
+    <div class="research-block">
+      <div class="big">この地域は情報未確認です</div>
+      <div class="small">事前に自治体へ直接ご確認ください</div>
+    </div>
+  )}
+
+  {checklist.map((item) => (
+    <div class="checklist-item">
+      <div class="box"></div>
+      <div class="txt">
+        <strong>{item.title}</strong>
+        {item.description && <span>{item.description}</span>}
+      </div>
+    </div>
+  ))}
+
+  <div class="disclaimer">
+    本情報は参考情報です。最新の内容は必ず自治体の公式情報でご確認ください。
+  </div>
+</Layout>

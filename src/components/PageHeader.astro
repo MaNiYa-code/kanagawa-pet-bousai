@@ -1,0 +1,16 @@
+---
+interface Props {
+  showSwitchLink?: boolean;
+}
+const { showSwitchLink = false } = Astro.props;
+---
+
+<header class="top">
+  <span class="left">
+    <span class="gold-dot"></span>
+    <span class="wordmark">いっしょにかえるパス</span>
+  </span>
+  {showSwitchLink && (
+    <a class="switch-link" href="/">別の地域を見る</a>
+  )}
+</header>

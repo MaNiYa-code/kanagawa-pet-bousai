@@ -1,0 +1,19 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import MunicipalitySelect from "../components/MunicipalitySelect";
+import { municipalities } from "../data/municipalities";
+---
+
+<Layout
+  title="いっしょにかえるパス — 神奈川県ペット防災"
+  description="神奈川県33市町村のペット同伴避難情報を、自治体の公式一次情報にもとづいて検証しています。"
+>
+  <PageHeader />
+  <p class="intro-text">
+    神奈川県33市町村のペット同伴避難情報を、<br />
+    自治体の公式一次情報にもとづいて検証しています。
+  </p>
+  <MunicipalitySelect client:load municipalities={municipalities} />
+  <p class="helptext">出典・確認日を必ず明記しています</p>
+</Layout>
